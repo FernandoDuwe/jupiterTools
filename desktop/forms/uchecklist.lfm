@@ -4,9 +4,9 @@ inherited FCheckList: TFCheckList
   Caption = 'Checklist'
   object cbList: TCheckListBox[3]
     Left = 0
-    Height = 331
-    Top = 45
-    Width = 879
+    Height = 414
+    Top = 56
+    Width = 1099
     Align = alClient
     ItemHeight = 0
     TabOrder = 3

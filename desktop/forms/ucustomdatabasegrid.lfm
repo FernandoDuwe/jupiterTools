@@ -125,6 +125,7 @@ inherited FCustomDatabaseGrid: TFCustomDatabaseGrid
   end
   object InternalQuery: TSQLQuery[10]
     FieldDefs = <>
+    BeforeOpen = InternalQueryBeforeOpen
     Params = <>
     Macros = <>
     Left = 720

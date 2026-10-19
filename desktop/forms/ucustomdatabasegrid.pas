@@ -40,6 +40,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure InternalDataSourceDataChange(Sender: TObject; Field: TField);
+    procedure InternalQueryBeforeOpen(DataSet: TDataSet);
     procedure InternalQueryCalcFields(DataSet: TDataSet);
     procedure miExibirColunaIDClick(Sender: TObject);
     procedure miShowMiniFormClick(Sender: TObject);
@@ -159,6 +160,11 @@ begin
 
   fpOptions.ShowHint := dbMainGrid.ShowHint;
   fpOptions.Hint     := dbMainGrid.Hint;
+end;
+
+procedure TFCustomDatabaseGrid.InternalQueryBeforeOpen(DataSet: TDataSet);
+begin
+
 end;
 
 procedure TFCustomDatabaseGrid.InternalQueryCalcFields(DataSet: TDataSet);

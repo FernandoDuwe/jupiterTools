@@ -28,6 +28,7 @@ type
      procedure Internal_OnUnMarkAllClick(Sender: TObject);
      procedure Internal_OnAumentarFonte(Sender: TObject);
      procedure Internal_OnDiminuirFonte(Sender: TObject);
+     procedure Internal_OnChangeLine(Sender: TObject);
   public
 
   end;
@@ -98,6 +99,8 @@ begin
 
   Self.ActionGroup.AddAction(TJupiterAction.Create('Aumentar fonte', 'Clique aqui para aumentar a fonte', ICON_CURTASK, @Internal_OnAumentarFonte));
   Self.ActionGroup.AddAction(TJupiterAction.Create('Diminuir fonte', 'Clique aqui para diminuir a fonte', ICON_CURTASK, @Internal_OnDiminuirFonte));
+
+  Self.ActionGroup.AddAction(TJupiterAction.Create('Editar', 'Clique aqui para alterar a linha atual', ICON_EDIT, @Internal_OnChangeLine));
 
   Self.ActionGroup.AddAction(TJupiterAction.Create('Marcar todos', 'Clique aqui para criar marcar todas as caixas', ICON_CHECK, @Internal_OnMarkAllClick));
   Self.ActionGroup.AddAction(TJupiterAction.Create('Desmarcar todos', 'Clique aqui para criar desmarcar todas as caixas', NULL_KEY, @Internal_OnUnMarkAllClick));
@@ -182,6 +185,11 @@ end;
 procedure TFCheckList.Internal_OnDiminuirFonte(Sender: TObject);
 begin
   cbList.Font.Size := cbList.Font.Size - 1;
+end;
+
+procedure TFCheckList.Internal_OnChangeLine(Sender: TObject);
+begin
+  //
 end;
 
 end.

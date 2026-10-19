@@ -484,7 +484,7 @@ begin
     Self.FOnSearchValue(prID);
 
   try
-    if Self.VariableInList(prID) then
+//    if Self.VariableInList(prID) then
       for vrVez := 0 to Self.VariableCount - 1 do
         if AnsiUpperCase(Self.VariableByIndex(vrVez).ID) = prID then
         begin
@@ -498,8 +498,8 @@ begin
 
     for vrVezModule := 0 to Self.ChildList.Size -1 do
     begin
-      if not TJupiterVariableList(Self.ChildList.GetAtIndex(vrVezModule)).VariableInList(prID) then
-        Continue;
+//      if not TJupiterVariableList(Self.ChildList.GetAtIndex(vrVezModule)).VariableInList(prID) then
+//        Continue;
 
       Result := TJupiterVariableList(Self.ChildList.GetAtIndex(vrVezModule)).VariableById(prID);
 

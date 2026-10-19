@@ -349,26 +349,19 @@ end;
 procedure TJupiterApp.RunMacro(prId: Integer; prParams : TJupiterVariableList);
 var
   vrScript : TJupiterScript;
-  vrQry    : TSQLQuery;
+  vrWizard : TJupiterDatabaseWizard;
 begin
   vrScript := Self.NewScript;
-  vrQry    := Self.NewWizard.NewQuery;
+  vrWizard := Self.NewWizard;
   try
-    vrQry.SQL.Add(' SELECT ID, MACROID, MACRO FROM MACROS WHERE ID = :PRID ');
-    vrQry.ParamByName('PRID').AsInteger := prId;
-    vrQry.Open;
+    vrWizard.PrepareScript(prId, vrScript);
 
-    if vrQry.EOF then
-      raise Exception.Create('A macro com ID ' + IntToStr(prId) + ' não foi encontrada.');
-
-    vrScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
-    vrScript.Script.AddStrings(JupiterStringUtilsStringToStringList(vrQry.FieldByName('MACRO').AsString));
     vrScript.Params.CopyValues(prParams);
 
     vrScript.Execute;
   finally
     FreeAndNil(vrScript);
-    FreeAndNil(vrQry);
+    FreeAndNil(vrWizard);
 
     FreeAndNil(prParams);
   end;
@@ -413,26 +406,20 @@ end;
 procedure TJupiterApp.RunMacro(prMacroId: String; prParams : TJupiterVariableList);
 var
   vrScript : TJupiterScript;
-  vrQry    : TSQLQuery;
+  vrWizard : TJupiterDatabaseWizard;
 begin
   vrScript := Self.NewScript;
-  vrQry    := Self.NewWizard.NewQuery;
+  vrWizard := Self.NewWizard;
   try
-    vrQry.SQL.Add(' SELECT ID, MACROID, MACRO FROM MACROS WHERE MACROID = :PRID ');
-    vrQry.ParamByName('PRID').AsString := prMacroId;
-    vrQry.Open;
+    vrWizard.PrepareScriptFromMacroID(prMacroId, vrScript);
 
-    if vrQry.EOF then
-      raise Exception.Create('A macro ' + prMacroId + ' não foi encontrada.');
-
-    vrScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
-    vrScript.Script.AddStrings(JupiterStringUtilsStringToStringList(vrQry.FieldByName('MACRO').AsString));
     vrScript.Params.CopyValues(prParams);
 
     vrScript.Execute;
   finally
     FreeAndNil(vrScript);
-    FreeAndNil(vrQry);
+    FreeAndNil(vrWizard);
+
     FreeAndNil(prParams);
   end;
 end;
@@ -440,32 +427,23 @@ end;
 procedure TJupiterApp.RunMacroNoMessage(prMacroId: String; prParams: TJupiterVariableList);
 var
   vrScript : TJupiterScript;
-  vrQry    : TSQLQuery;
   vrWizard : TJupiterDatabaseWizard;
 begin
   vrScript := Self.NewScript;
   vrWizard := Self.NewWizard;
-  vrQry    := vrWizard.NewQuery;
   try
     if not Self.FDebugMode then
       vrScript.OnExecute := nil;
 
-    vrQry.SQL.Add(' SELECT ID, MACROID, MACRO FROM MACROS WHERE MACROID = :PRID ');
-    vrQry.ParamByName('PRID').AsString := prMacroId;
-    vrQry.Open;
+    vrWizard.PrepareScriptFromMacroID(prMacroId, vrScript);
 
-    if vrQry.EOF then
-      raise Exception.Create('A macro ' + prMacroId + ' não foi encontrada.');
-
-    vrScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
-    vrScript.Script.AddStrings(JupiterStringUtilsStringToStringList(vrQry.FieldByName('MACRO').AsString));
     vrScript.Params.CopyValues(prParams);
 
     vrScript.Execute;
   finally
-    FreeAndNil(vrWizard);
     FreeAndNil(vrScript);
-    FreeAndNil(vrQry);
+    FreeAndNil(vrWizard);
+
     FreeAndNil(prParams);
   end;
 end;
@@ -545,14 +523,13 @@ procedure TJupiterApp.RunAction(prId: Integer; prParams: TJupiterVariableList);
 var
   vrScript : TJupiterScript;
   vrQry    : TSQLQuery;
+  vrWizard : TJupiterDatabaseWizard;
 begin
   vrScript := Self.NewScript;
-  vrQry    := Self.NewWizard.NewQuery;
+  vrWizard := Self.NewWizard;
+  vrQry    := vrWizard.NewQuery;
   try
-    vrQry.SQL.Add(' SELECT A1.ID, M1.MACROID, M1.MACRO ');
-    vrQry.SQL.Add(' FROM ACTIONS A1 ');
-    vrQry.SQL.Add('   INNER JOIN MACROS M1 ON (A1.MACRO = M1.ID) ');
-    vrQry.SQL.Add(' WHERE A1.ID = :PRID ');
+    vrQry.SQL.Add(' SELECT A1.ID, A1.MACRO FROM ACTIONS A1 WHERE A1.ID = :PRID ');
     vrQry.ParamByName('PRID').AsInteger := prId;
     vrQry.Open;
 
@@ -562,13 +539,13 @@ begin
     if vrQry.Fields[1].IsNull then
       Exit;
 
-    vrScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
-    vrScript.Script.AddStrings(JupiterStringUtilsStringToStringList(vrQry.FieldByName('MACRO').AsString));
+    vrWizard.PrepareScript(vrQry.FieldByName('MACRO').AsInteger, vrScript);
     vrScript.Params.CopyValues(prParams);
 
     vrScript.Execute;
   finally
     FreeAndNil(vrQry);
+    FreeAndNil(vrWizard);
     FreeAndNil(vrScript);
     FreeAndNil(prParams);
   end;
@@ -589,10 +566,7 @@ begin
     if not Self.FDebugMode then
       vrScript.OnExecute := nil;
 
-    vrQry.SQL.Add(' SELECT A1.ID, M1.MACROID, M1.MACRO ');
-    vrQry.SQL.Add(' FROM ACTIONS A1 ');
-    vrQry.SQL.Add('   INNER JOIN MACROS M1 ON (A1.MACRO_ENABLE = M1.ID) ');
-    vrQry.SQL.Add(' WHERE A1.ID = :PRID ');
+    vrQry.SQL.Add(' SELECT A1.ID, A1.MACRO_ENABLE FROM ACTIONS A1 WHERE A1.ID = :PRID ');
     vrQry.ParamByName('PRID').AsInteger := prId;
     vrQry.Open;
 
@@ -602,11 +576,10 @@ begin
     if vrQry.Fields[1].IsNull then
       Exit;
 
-    vrScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
+    vrWizard.PrepareScript(vrQry.FieldByName('MACRO_ENABLE').AsInteger, vrScript);
+
     vrScript.Params.AddVariable('ScriptID', vrScript.ScriptID, 'ScriptID');
     vrScript.Params.AddVariable('Result', BOOL_FALSE_STR, 'Result');
-
-    vrScript.Script.AddStrings(JupiterStringUtilsStringToStringList(vrQry.FieldByName('MACRO').AsString));
     vrScript.Params.CopyValues(prParams);
     vrScript.Execute;
 
@@ -637,10 +610,7 @@ begin
     if not Self.FDebugMode then
       vrScript.OnExecute := nil;
 
-    vrQry.SQL.Add(' SELECT A1.ID, M1.MACROID, M1.MACRO ');
-    vrQry.SQL.Add(' FROM ACTIONS A1 ');
-    vrQry.SQL.Add('   INNER JOIN MACROS M1 ON (A1.MACRO_VISIBLE = M1.ID) ');
-    vrQry.SQL.Add(' WHERE A1.ID = :PRID ');
+    vrQry.SQL.Add(' SELECT A1.ID, A1.MACRO_VISIBLE FROM ACTIONS A1 WHERE A1.ID = :PRID ');
     vrQry.ParamByName('PRID').AsInteger := prId;
     vrQry.Open;
 
@@ -650,8 +620,7 @@ begin
     if vrQry.Fields[1].IsNull then
       Exit;
 
-    vrScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
-    vrScript.Script.AddStrings(JupiterStringUtilsStringToStringList(vrQry.FieldByName('MACRO').AsString));
+    vrWizard.PrepareScript(vrQry.FieldByName('MACRO_VISIBLE').AsInteger, vrScript);
     vrScript.Params.CopyValues(prParams);
     vrScript.Execute;
 
@@ -670,30 +639,17 @@ end;
 function TJupiterApp.RunMacroAsResult(prMacroId : String; prParams: TJupiterVariableList): String;
 var
   vrScript : TJupiterScript;
-  vrQry    : TSQLQuery;
   vrWizard : TJupiterDatabaseWizard;
 begin
   Result := EmptyStr;
 
   vrScript := Self.NewScript;
   vrWizard := Self.NewWizard;
-  vrQry    := vrWizard.NewQuery;
-  try
+    try
     if not Self.FDebugMode then
       vrScript.OnExecute := nil;
 
-    vrQry.SQL.Add(' SELECT ID, MACROID, MACRO FROM MACROS WHERE MACROID = :PRID ');
-    vrQry.ParamByName('PRID').AsString := prMacroId;
-    vrQry.Open;
-
-    if vrQry.EOF then
-      Exit;
-
-    if vrQry.Fields[1].IsNull then
-      Exit;
-
-    vrScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
-    vrScript.Script.AddStrings(JupiterStringUtilsStringToStringList(vrQry.FieldByName('MACRO').AsString));
+    vrWizard.PrepareScriptFromMacroID(prMacroId, vrScript);
     vrScript.Params.CopyValues(prParams);
     vrScript.Execute;
 
@@ -705,7 +661,6 @@ begin
     FreeAndNil(vrWizard);
     FreeAndNil(vrScript);
     FreeAndNil(prParams);
-    FreeAndNil(vrQry);
   end;
 end;
 

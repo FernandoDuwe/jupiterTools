@@ -5,7 +5,7 @@ unit jupiterDatabaseWizard;
 interface
 
 uses
-  Classes, SysUtils, JupiterObject, JupiterConsts, SQLDB, DB;
+  Classes, SysUtils, JupiterObject, JupiterConsts, SQLDB, DB, jupiterScript;
 
 type
 
@@ -50,6 +50,7 @@ type
     FTransaction : TSQLTransaction;
 
     procedure Internal_GenerateDataOfTable(prTable : String);
+    procedure On_MonitorQueryBeforeOpen(DataSet: TDataSet);
   published
     property Connection  : TSQLConnection  read FConnection  write FConnection;
     property Transaction : TSQLTransaction read FTransaction write FTransaction;
@@ -72,6 +73,8 @@ type
     function GetLastID(prTableName : String) : Integer;
     function GetField(prTableName, prField, prWhere : String) : Variant;
     function GetBLobField(prTableName, prField, prWhere : String) : TStrings;
+    procedure PrepareScript(prScriptID : Integer; var prScript : TJupiterScript);
+    procedure PrepareScriptFromMacroID(prScriptID : String; var prScript : TJupiterScript);
     function Resolve(prTableName, prField, prWhere : String) : String;
 
     function GetForeignKeysFromTable(prTableName : String) : TJupiterObjectList;
@@ -148,6 +151,12 @@ begin
   finally
     FreeAndNil(vrStr);
   end;
+end;
+
+procedure TJupiterDatabaseWizard.On_MonitorQueryBeforeOpen(DataSet: TDataSet);
+begin
+  if DataSet is TSQLQuery then
+    vrJupiterApp.AddMessage('SQL Monitor', TSQLQuery(DataSet).SQL.Text, 'SQL Monitor');
 end;
 
 function TJupiterDatabaseWizard.TableExists(prTableName: String): Boolean;
@@ -251,6 +260,11 @@ begin
   Result.SQLConnection  := Self.Connection;
   Result.SQLTransaction := Self.Transaction;
   Result.UniDirectional := False;
+
+  if vrJupiterApp.Params.Exists(DEBUG_SQLMONITOR_MODE) then
+    if vrJupiterApp.Params.VariableById(DEBUG_SQLMONITOR_MODE).AsBool then
+      Result.BeforeOpen := @On_MonitorQueryBeforeOpen;
+
   Result.Close;
   Result.SQL.Clear;
 end;
@@ -508,6 +522,77 @@ begin
       try
         StringStream.CopyFrom(BlobStream, BlobStream.Size);
         Result := CreateStringList(StringStream.DataString);
+      finally
+        StringStream.Free;
+      end;
+    finally
+      BlobStream.Free;
+    end;
+  finally
+    vrQry.Close;
+    FreeAndNil(vrQry);
+  end;
+end;
+
+procedure TJupiterDatabaseWizard.PrepareScript(prScriptID: Integer; var prScript: TJupiterScript);
+var
+  vrQry : TSQLQuery;
+  BlobStream: TStream;
+  StringStream: TStringStream;
+begin
+  vrQry := Self.NewQuery;
+  try
+    vrQry.SQL.Add(Format(' SELECT %0:s FROM %1:s WHERE ID = %2:d ', ['ID, MACROID, MACRO', 'MACROS', prScriptID]));
+    vrQry.Open;
+    vrQry.First;
+
+    if vrQry.EOF then
+      raise Exception.Create('A macro com ID ' + IntToStr(prScriptID) + ' não foi encontrada.');
+
+    prScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
+
+    BlobStream := TBlobField(vrQry.Fields[0]).DataSet.CreateBlobStream(vrQry.Fields[2], bmRead);
+    try
+      StringStream := TStringStream.Create;
+      try
+        StringStream.CopyFrom(BlobStream, BlobStream.Size);
+        prScript.Script.Add(StringStream.DataString);
+      finally
+        StringStream.Free;
+      end;
+    finally
+      BlobStream.Free;
+    end;
+  finally
+    vrQry.Close;
+    FreeAndNil(vrQry);
+  end;
+end;
+
+procedure TJupiterDatabaseWizard.PrepareScriptFromMacroID(prScriptID: String; var prScript: TJupiterScript);
+var
+  vrQry : TSQLQuery;
+  BlobStream: TStream;
+  StringStream: TStringStream;
+begin
+  vrQry := Self.NewQuery;
+  try
+    vrQry.SQL.Add(Format(' SELECT %0:s FROM %1:s WHERE MACROID = :PRMACROID ', ['ID, MACROID, MACRO', 'MACROS']));
+    vrQry.ParamByName('PRMACROID').AsString := prScriptID;
+    vrQry.Open;
+    vrQry.First;
+
+    if vrQry.EOF then
+      raise Exception.Create('A macro com MACROID ' + prScriptID + ' não foi encontrada.');
+
+    prScript.ScriptName := vrQry.FieldByName('MACROID').AsString;
+
+    BlobStream := TBlobField(vrQry.Fields[0]).DataSet.CreateBlobStream(vrQry.Fields[2], bmRead);
+    try
+      StringStream := TStringStream.Create;
+      try
+        StringStream.CopyFrom(BlobStream, BlobStream.Size);
+        prScript.Script.Add(StringStream.DataString);
       finally
         StringStream.Free;
       end;

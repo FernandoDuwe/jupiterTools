@@ -639,7 +639,8 @@ begin
     if Self.ActionGroup.TableName = EmptyStr then
       Self.ActionGroup.TableName := Self.ClassName;
 
-    Self.Internal_CreateShortcutList;
+    if Self.FormType = jftModal then
+      Self.Internal_CreateShortcutList;
 
     vrModalConfig := FORM_ALWAYS_MODAL;
 

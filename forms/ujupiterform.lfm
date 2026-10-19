@@ -1,13 +1,14 @@
 object FJupiterForm: TFJupiterForm
   Left = 664
-  Height = 457
+  Height = 571
   Top = 310
-  Width = 879
-  ClientHeight = 457
-  ClientWidth = 879
+  Width = 1099
+  ClientHeight = 571
+  ClientWidth = 1099
+  DesignTimePPI = 120
   PopupMenu = pmOptions
   Position = poScreenCenter
-  LCLVersion = '4.4.0.0'
+  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnClose = FormClose
   OnCreate = FormCreate
@@ -16,13 +17,13 @@ object FJupiterForm: TFJupiterForm
   OnShow = FormShow
   object pnSearchBar: TPanel
     Left = 0
-    Height = 45
+    Height = 56
     Top = 0
-    Width = 879
+    Width = 1099
     Align = alTop
     BevelOuter = bvNone
-    ClientHeight = 45
-    ClientWidth = 879
+    ClientHeight = 56
+    ClientWidth = 1099
     TabOrder = 0
     OnClick = pnSearchBarClick
     object edSearch: TEdit
@@ -39,8 +40,8 @@ object FJupiterForm: TFJupiterForm
   object fpOptions: TFlowPanel
     Left = 0
     Height = 0
-    Top = 376
-    Width = 879
+    Top = 470
+    Width = 1099
     Align = alBottom
     AutoSize = True
     BevelOuter = bvNone
@@ -51,21 +52,21 @@ object FJupiterForm: TFJupiterForm
   end
   object pnBottom: TPanel
     Left = 0
-    Height = 81
-    Top = 376
-    Width = 879
+    Height = 101
+    Top = 470
+    Width = 1099
     Align = alBottom
     Alignment = taLeftJustify
     BevelOuter = bvNone
     Caption = '                       Teste'
-    ClientHeight = 81
-    ClientWidth = 879
+    ClientHeight = 101
+    ClientWidth = 1099
     TabOrder = 2
     object Image1: TImage
-      Left = 10
-      Height = 48
-      Top = 17
-      Width = 48
+      Left = 12
+      Height = 60
+      Top = 21
+      Width = 60
       Picture.Data = {
         1754506F727461626C654E6574776F726B47726170686963DE09000089504E47
         0D0A1A0A0000000D49484452000000300000003008060000005702F987000009
@@ -153,10 +154,10 @@ object FJupiterForm: TFJupiterForm
       OnClick = Image1Click
     end
     object Button1: TButton
-      Left = 448
-      Height = 25
-      Top = 32
-      Width = 75
+      Left = 560
+      Height = 31
+      Top = 40
+      Width = 94
       Caption = 'Debug'
       TabOrder = 0
       Visible = False
@@ -164,8 +165,8 @@ object FJupiterForm: TFJupiterForm
     end
   end
   object acOptions: TActionList
-    Left = 336
-    Top = 72
+    Left = 420
+    Top = 90
     object acIncreaseLefPanel: TAction
       Caption = 'acIncreaseLefPanel'
       ShortCut = 39
@@ -185,12 +186,12 @@ object FJupiterForm: TFJupiterForm
   object tmrAutoUpdater: TTimer
     Enabled = False
     OnTimer = tmrAutoUpdaterTimer
-    Left = 448
-    Top = 72
+    Left = 560
+    Top = 90
   end
   object pmOptions: TPopupMenu
-    Left = 240
-    Top = 72
+    Left = 300
+    Top = 90
     object miUpdate: TMenuItem
       Caption = 'Atualizar'
       OnClick = miUpdateClick
