@@ -34,7 +34,7 @@ uses
   uJupiterHTTPScript, uCustomDataProviderGrid, udatabasefinder,
   jupiterformdbcomponenttils, uQuickJump, DarkModeUtils, uCodeTerminalRunner,
   uUniqueFileExplorer, jupiterElara, uInternetExplorer, uRichTextEditor, 
-uRichEditUtils, uPaintForm, uJupiterGraphicScript;
+uRichEditUtils, uPaintForm, uJupiterGraphicScript, uJupiterRichMemoScript;
 
 {$R *.res}
 

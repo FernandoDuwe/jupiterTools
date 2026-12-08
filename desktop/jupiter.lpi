@@ -21,7 +21,7 @@
       <AutoIncrementBuild Value="True"/>
       <MajorVersionNr Value="3"/>
       <RevisionNr Value="4"/>
-      <BuildNr Value="324"/>
+      <BuildNr Value="326"/>
       <Language Value="0416"/>
       <CharSet Value="04E2"/>
       <StringTable CompanyName="Jupiter" FileDescription="Jupiter interface" ProductName="Jupiter"/>
@@ -599,6 +599,11 @@
         <Filename Value="scripts/ujupitergraphicscript.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="uJupiterGraphicScript"/>
+      </Unit>
+      <Unit>
+        <Filename Value="scripts/ujupiterrichmemoscript.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="uJupiterRichMemoScript"/>
       </Unit>
     </Units>
   </ProjectOptions>

@@ -7,11 +7,10 @@
       <Unit>
         <Filename Value="jupiter.lpr"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="63"/>
         <CursorPos X="84" Y="94"/>
         <UsageCount Value="200"/>
-        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="../forms/ujupiterform.pas"/>
@@ -20,12 +19,10 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uJupiterForm"/>
-        <EditorIndex Value="1"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="614"/>
         <CursorPos X="89" Y="620"/>
         <UsageCount Value="200"/>
-        <Loaded Value="True"/>
-        <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="forms/umain.pas"/>
@@ -52,22 +49,19 @@
         <Filename Value="../commons/jupiterconsts.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="JupiterConsts"/>
-        <EditorIndex Value="4"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="199"/>
         <CursorPos X="50" Y="219"/>
         <UsageCount Value="200"/>
-        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="../commons/jupitervariable.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="JupiterVariable"/>
-        <IsVisibleTab Value="True"/>
-        <EditorIndex Value="5"/>
-        <TopLine Value="474"/>
-        <CursorPos X="3" Y="502"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="475"/>
+        <CursorPos X="40" Y="475"/>
         <UsageCount Value="200"/>
-        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="../commons/jupiterenviroment.pas"/>
@@ -121,10 +115,10 @@
         <Filename Value="../commons/jupiterdatabasewizard.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="jupiterDatabaseWizard"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="202"/>
         <CursorPos X="37" Y="209"/>
         <UsageCount Value="200"/>
-        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="../modules/jupiterstandard.pas"/>
@@ -202,10 +196,11 @@
         <Filename Value="commons/jupiterdesktopapp.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="jupiterDesktopApp"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="342"/>
-        <CursorPos X="29" Y="361"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="77"/>
+        <CursorPos X="16" Y="81"/>
         <UsageCount Value="200"/>
+        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="../scripts/ujupiterappscript.pas"/>
@@ -542,12 +537,10 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uCheckList"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="42"/>
         <CursorPos X="119" Y="49"/>
         <UsageCount Value="200"/>
-        <Loaded Value="True"/>
-        <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="forms/utexteditor.pas"/>
@@ -809,10 +802,13 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uRichTextEditor"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="186"/>
-        <CursorPos X="82" Y="203"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="40"/>
+        <CursorPos X="79" Y="54"/>
         <UsageCount Value="34"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="commons/uricheditutils.pas"/>
@@ -837,10 +833,19 @@
         <Filename Value="scripts/ujupitergraphicscript.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="uJupiterGraphicScript"/>
-        <EditorIndex Value="-1"/>
+        <EditorIndex Value="3"/>
         <TopLine Value="44"/>
-        <CursorPos X="11" Y="50"/>
+        <CursorPos Y="64"/>
         <UsageCount Value="26"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="scripts/ujupiterrichmemoscript.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="uJupiterRichMemoScript"/>
+        <CursorPos X="50" Y="30"/>
+        <UsageCount Value="20"/>
+        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="../../../lazarus/lcl/include/customform.inc"/>
@@ -1106,85 +1111,30 @@
         <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="19">
+    <JumpHistory HistoryIndex="5">
       <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="123" Column="33" TopLine="93"/>
+        <Filename Value="scripts/ujupitergraphicscript.pas"/>
+        <Caret Line="50" Column="11" TopLine="43"/>
       </Position>
       <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="641" Column="28" TopLine="628"/>
+        <Filename Value="scripts/ujupiterrichmemoscript.pas"/>
+        <Caret Line="18" Column="19"/>
       </Position>
       <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="114" Column="15" TopLine="95"/>
+        <Filename Value="scripts/ujupitergraphicscript.pas"/>
+        <Caret Line="17" Column="15"/>
       </Position>
       <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="586" Column="63" TopLine="582"/>
+        <Filename Value="commons/jupiterdesktopapp.pas"/>
+        <Caret Line="367" Column="43" TopLine="343"/>
       </Position>
       <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="584" Column="52" TopLine="582"/>
+        <Filename Value="commons/jupiterdesktopapp.pas"/>
+        <Caret Line="28" Column="29" TopLine="14"/>
       </Position>
       <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-      </Position>
-      <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="114" Column="42" TopLine="82"/>
-      </Position>
-      <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="584" Column="52" TopLine="551"/>
-      </Position>
-      <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="642" Column="27" TopLine="609"/>
-      </Position>
-      <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="100" Column="14" TopLine="81"/>
-      </Position>
-      <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="123" Column="22" TopLine="99"/>
-      </Position>
-      <Position>
-        <Filename Value="../forms/ujupiterform.pas"/>
-        <Caret Line="642" Column="38" TopLine="615"/>
-      </Position>
-      <Position>
-        <Filename Value="forms/uchecklist.pas"/>
-        <Caret Line="56" Column="64" TopLine="54"/>
-      </Position>
-      <Position>
-        <Filename Value="forms/uchecklist.pas"/>
-        <Caret Line="22" Column="35" TopLine="18"/>
-      </Position>
-      <Position>
-        <Filename Value="forms/uchecklist.pas"/>
-        <Caret Line="25" Column="36" TopLine="4"/>
-      </Position>
-      <Position>
-        <Filename Value="forms/uchecklist.pas"/>
-        <Caret Line="102" Column="113" TopLine="79"/>
-      </Position>
-      <Position>
-        <Filename Value="forms/uchecklist.pas"/>
-        <Caret Line="31" Column="37" TopLine="2"/>
-      </Position>
-      <Position>
-        <Filename Value="../commons/jupitervariable.pas"/>
-        <Caret Line="199" TopLine="193"/>
-      </Position>
-      <Position>
-        <Filename Value="../commons/jupitervariable.pas"/>
-        <Caret Line="77" Column="35" TopLine="55"/>
-      </Position>
-      <Position>
-        <Filename Value="../commons/jupitervariable.pas"/>
-        <Caret Line="108" Column="26" TopLine="89"/>
+        <Filename Value="forms/urichtexteditor.pas"/>
+        <Caret Line="191" Column="15" TopLine="186"/>
       </Position>
     </JumpHistory>
     <RunParams>

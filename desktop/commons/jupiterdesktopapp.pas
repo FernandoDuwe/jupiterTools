@@ -9,7 +9,8 @@ uses
   JupiterVariable, jupiterDatabaseWizard, JupiterConsts, ActnList,
   JupiterFileDataProvider, JupiterEnviroment, jupiterStringUtils,
   JupiterVariableDataProvider, uJupiterFormDesktopAppScript,
-  uJupiterGraphicScript, uJupiterAction, Forms, Controls;
+  uJupiterGraphicScript, uJupiterRichMemoScript, uJupiterAction, Forms,
+  Controls;
 
 type
 
@@ -80,6 +81,7 @@ begin
   prScript.LibraryList.Add(TJupiterDesktopAppScript.Create);
   prScript.LibraryList.Add(TJupiterFormDesktopAppScript.Create);
   prScript.LibraryList.Add(TJupiterGraphicScript.Create);
+  prScript.LibraryList.Add(TJupiterRichMemoScript.Create);
 end;
 
 procedure TJupiterDesktopApp.Internal_Prepare;
