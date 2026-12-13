@@ -9,7 +9,8 @@ uses
   Menus, uJupiterForm, jupiterDatabaseWizard, JupiterApp, jupiterStringUtils,
   jupiterformutils, JupiterConsts, JupiterVariable, JupiterModule,
   uJupiterDatabaseScript, uJupiterStringUtilsScript, uJupiterAction,
-  jupiterformcomponenttils, uRichEditUtils, DB, SQLDB, Grids, ValEdit, RichMemo;
+  jupiterformcomponenttils, uRichEditUtils, DB, SQLDB, Grids, ValEdit, StdCtrls,
+  RichMemo;
 
 type
 
@@ -91,7 +92,7 @@ var
 
 implementation
 
-uses LCLType, StdCtrls, uJupiterDesktopAppScript;
+uses LCLType, uJupiterDesktopAppScript;
 
 {$R *.lfm}
 

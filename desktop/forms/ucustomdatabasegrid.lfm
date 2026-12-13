@@ -1,11 +1,9 @@
 inherited FCustomDatabaseGrid: TFCustomDatabaseGrid
-  Left = 477
-  Top = 162
+  Left = 628
+  Top = 251
   OnCreate = FormCreate
   OnShow = FormShow
   inherited pnSearchBar: TPanel
-    Width = 1099
-    ClientWidth = 1099
     inherited edSearch: TEdit
       OnChange = edSearchChange
       OnKeyPress = edSearchKeyPress
@@ -13,13 +11,9 @@ inherited FCustomDatabaseGrid: TFCustomDatabaseGrid
   end
   inherited fpOptions: TFlowPanel
     Top = 0
-    Width = 1099
     Align = alTop
   end
   inherited pnBottom: TPanel
-    Top = 470
-    Width = 1099
-    ClientWidth = 1099
     TabOrder = 3
   end
   object dbMainGrid: TDBGrid[3]
@@ -31,7 +25,7 @@ inherited FCustomDatabaseGrid: TFCustomDatabaseGrid
     Color = clWindow
     Columns = <>
     DataSource = InternalDataSource
-    Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgRowHighlight]
+    Options = [dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     ReadOnly = True
     ShowHint = True
     TabOrder = 2

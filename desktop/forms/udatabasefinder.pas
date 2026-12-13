@@ -228,20 +228,24 @@ procedure TFDatabaseFinder.Internal_RenderRecord(prReference: TJupiterDatabaseRe
 var
   vrObj : TJupiterComponentReference;
 begin
-  vrObj := JupiterComponentsNewLink(JupiterDatabaseScript_ResolveRecordTable(prReference.TableName, prReference.ID), TJupiterPosition.Create(Self.FCurrentLine, FORM_MARGIN_LEFT * 2), sbBody);
+  vrObj := JupiterComponentsNewLabel('#' + IntToStr(prReference.ID), TJupiterPosition.Create(Self.FCurrentLine, FORM_MARGIN_LEFT * 2), sbBody);
+
+  Self.FReferenceList.Add(prReference);
+
+  vrObj := JupiterComponentsNewLink(JupiterDatabaseScript_ResolveRecordTable(prReference.TableName, prReference.ID), TJupiterPosition.Create(Self.FCurrentLine, FORM_MARGIN_LEFT * 8), sbBody);
 
   TLabel(vrObj.Component).Tag := Self.FReferenceList.Count;
   TLabel(vrObj.Component).OnClick := @Internal_LinkClick;
 
   Self.FReferenceList.Add(prReference);
 
-  Self.FCurrentLine := vrObj.Bottom + FORM_MARGIN_BOTTOM;
+ // Self.FCurrentLine := vrObj.Bottom + FORM_MARGIN_BOTTOM;
 
-  vrObj := JupiterComponentsNewLabel('Tabela: ' + JupiterStringUtilsNormalizeToPresent(prReference.TableName), TJupiterPosition.Create(Self.FCurrentLine, FORM_MARGIN_LEFT * 2), sbBody);
+ // vrObj := JupiterComponentsNewLabel('Tabela: ' + JupiterStringUtilsNormalizeToPresent(prReference.TableName), TJupiterPosition.Create(Self.FCurrentLine, FORM_MARGIN_LEFT * 2), sbBody);
 
-  Self.FCurrentLine := vrObj.Bottom + FORM_MARGIN_BOTTOM;
+ // Self.FCurrentLine := vrObj.Bottom + FORM_MARGIN_BOTTOM;
 
-  vrObj := JupiterComponentsNewLabel('ID: ' + IntToStr(prReference.ID), TJupiterPosition.Create(Self.FCurrentLine, FORM_MARGIN_LEFT * 2), sbBody);
+ // vrObj := JupiterComponentsNewLabel('ID: ' + IntToStr(prReference.ID), TJupiterPosition.Create(Self.FCurrentLine, FORM_MARGIN_LEFT * 2), sbBody);
 
   Self.FCurrentLine := vrObj.Bottom + FORM_MARGIN_BOTTOM_TONEXT;
 end;

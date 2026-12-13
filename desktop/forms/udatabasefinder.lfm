@@ -9,23 +9,19 @@ inherited FDatabaseFinder: TFDatabaseFinder
       OnKeyPress = edSearchKeyPress
     end
   end
-  inherited fpOptions: TFlowPanel
-    Height = 0
-    Top = 376
-  end
   inherited pnBottom: TPanel
     ParentBackground = False
   end
   object Splitter1: TSplitter[3]
     Left = 375
-    Height = 331
-    Top = 45
+    Height = 414
+    Top = 56
     Width = 5
   end
   object sbBody: TScrollBox[4]
     Left = 0
-    Height = 331
-    Top = 45
+    Height = 414
+    Top = 56
     Width = 375
     HorzScrollBar.Page = 1
     VertScrollBar.Page = 1
@@ -37,9 +33,9 @@ inherited FDatabaseFinder: TFDatabaseFinder
   end
   object pnForm: TPanel[5]
     Left = 380
-    Height = 331
-    Top = 45
-    Width = 499
+    Height = 414
+    Top = 56
+    Width = 719
     Align = alClient
     BevelOuter = bvNone
     BorderStyle = bsSingle

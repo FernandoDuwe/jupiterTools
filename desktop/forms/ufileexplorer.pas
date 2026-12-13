@@ -70,18 +70,30 @@ uses Clipbrd;
 { TFFileExplorer }
 
 procedure TFFileExplorer.slvExporerDblClick(Sender: TObject);
+var
+  vrCurrentPath : String;
 begin
   if not Assigned(slvExporer.Selected) then
     Exit;
 
-  if JupiterEnviromentScript_FolderExists(slvExporer.Root + slvExporer.Selected.Caption) then
+  vrCurrentPath := slvExporer.Root;
+
+  if ((vrCurrentPath[Length(vrCurrentPath)] <> '\') and (vrCurrentPath[Length(vrCurrentPath)] <> '/')) then
+    vrCurrentPath := vrCurrentPath + GetDirectorySeparator;
+
+  vrCurrentPath := vrCurrentPath + slvExporer.Selected.Caption;
+
+  if JupiterEnviromentScript_FolderExists(vrCurrentPath) then
   begin
-    Self.Internal_SetPath(slvExporer.Root + slvExporer.Selected.Caption);
+    stvFolders.Path := vrCurrentPath + GetDirectorySeparator;
+    slvExporer.Root := vrCurrentPath + GetDirectorySeparator;
+
+  //  Self.Internal_SetPath(slvExporer.Root + slvExporer.Selected.Caption);
 
     Exit;
   end;
 
-  JupiterRunnableScript_RunCommandOnJupiter(slvExporer.Root + slvExporer.Selected.Caption);
+  JupiterRunnableScript_RunCommandOnJupiter(vrCurrentPath);
 end;
 
 procedure TFFileExplorer.slvExporerSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
@@ -172,11 +184,16 @@ begin
     pnLeft.Width := PercentOfScreen(Self.Width, Self.PercentDivisor);
 
   Self.Caption := 'Pasta: ' + jupiterStringUtilsGetLastPathName(slvExporer.Root);
+               {
+  stvFolders.Update;
+  stvFolders.Refresh();
+  stvFolders.Repaint;
 
   slvExporer.Update;
   slvExporer.UpdateView;
   slvExporer.Refresh;
   slvExporer.Repaint;
+  }
 end;
 
 procedure TFFileExplorer.Internal_PrepareForm;
@@ -197,9 +214,9 @@ begin
 
   Self.ActionGroup.AddAction(TJupiterAction.Create('Abrir pasta', 'Clique aqui para abrir a pasta atual externamente', ICON_OPEN, @Internal_OnOpenFolder));
 
-//  Self.ActionGroup.AddAction(TJupiterAction.Create('Relatório', 'Exibir itens como relatório', NULL_KEY, @Internal_OnAsReport));
+  Self.ActionGroup.AddAction(TJupiterAction.Create('Relatório', 'Exibir itens como relatório', NULL_KEY, @Internal_OnAsReport));
 
-//  Self.ActionGroup.AddAction(TJupiterAction.Create('Lista', 'Exibir itens como lista', NULL_KEY, @Internal_OnAsList));
+  Self.ActionGroup.AddAction(TJupiterAction.Create('Lista', 'Exibir itens como lista', NULL_KEY, @Internal_OnAsList));
 
 //  Self.ActionGroup.AddAction(TJupiterAction.Create('Ícones', 'Exibir itens como ícones', NULL_KEY, @Internal_OnAsIcons));
 

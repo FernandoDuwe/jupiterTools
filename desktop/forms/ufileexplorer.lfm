@@ -1,6 +1,6 @@
 inherited FFileExplorer: TFFileExplorer
-  Left = 492
-  Top = 343
+  Left = 719
+  Top = 293
   inherited pnSearchBar: TPanel
     inherited edSearch: TEdit
       OnKeyPress = edSearchKeyPress
@@ -8,24 +8,24 @@ inherited FFileExplorer: TFFileExplorer
   end
   object spDivider: TSplitter[3]
     Left = 170
-    Height = 331
-    Top = 45
+    Height = 414
+    Top = 56
     Width = 5
     OnMoved = spDividerMoved
   end
   object pnLeft: TPanel[4]
     Left = 0
-    Height = 331
-    Top = 45
+    Height = 414
+    Top = 56
     Width = 170
     Align = alLeft
     BevelOuter = bvNone
-    ClientHeight = 331
+    ClientHeight = 414
     ClientWidth = 170
     TabOrder = 4
     object stvFolders: TShellTreeView
       Left = 0
-      Height = 308
+      Height = 386
       Top = 0
       Width = 170
       Align = alClient
@@ -37,11 +37,11 @@ inherited FFileExplorer: TFFileExplorer
     end
     object cbView: TComboBox
       Left = 0
-      Height = 23
-      Top = 308
+      Height = 28
+      Top = 386
       Width = 170
       Align = alBottom
-      ItemHeight = 15
+      ItemHeight = 20
       ItemIndex = 0
       Items.Strings = (
         'Ícone'
@@ -57,19 +57,19 @@ inherited FFileExplorer: TFFileExplorer
   end
   object pnBody: TPanel[5]
     Left = 175
-    Height = 331
-    Top = 45
-    Width = 704
+    Height = 414
+    Top = 56
+    Width = 924
     Align = alClient
     BevelOuter = bvNone
-    ClientHeight = 331
-    ClientWidth = 704
+    ClientHeight = 414
+    ClientWidth = 924
     TabOrder = 5
     object slvExporer: TShellListView
       Left = 0
-      Height = 308
+      Height = 386
       Top = 0
-      Width = 704
+      Width = 924
       Align = alClient
       Color = clDefault
       SortType = stBoth
@@ -82,9 +82,9 @@ inherited FFileExplorer: TFFileExplorer
     end
     object dePath: TDirectoryEdit
       Left = 0
-      Height = 23
-      Top = 308
-      Width = 704
+      Height = 28
+      Top = 386
+      Width = 924
       Directory = 'dePath'
       ShowHidden = False
       ButtonWidth = 23
